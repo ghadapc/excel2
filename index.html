@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة بطلة الإكسل - الصف الرابع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Girl Theme Palette */
+            --primary: #d63384;      /* Hot Pink */
+            --primary-light: #ff85c0; /* Soft Pink */
+            --secondary: #9b59b6;    /* Purple */
+            --accent: #ffd700;       /* Gold */
+            --correct: #0ca678;      /* Stronger Teal Green */
+            --wrong: #fa5252;        /* Stronger Red */
+            --bg: #fff0f5;           /* Lavender Blush Background */
+            --white: #ffffff;
+            --text: #4a148c;         /* Dark Purple Text */
+            --shadow: rgba(214, 51, 132, 0.2);
+        }
+
+        body {
+            font-family: 'Baloo Bhaijaan 2', cursive;
+            background-color: var(--bg);
+            background-image: radial-gradient(#ffccee 2px, transparent 2px);
+            background-size: 30px 30px;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text);
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 700px; /* Increased width slightly for bigger fonts */
+            background: var(--white);
+            border-radius: 35px;
+            box-shadow: 0 15px 35px var(--shadow);
+            overflow: hidden;
+            position: relative;
+            border: 5px solid var(--white);
+            outline: 5px dashed var(--primary-light);
+            min-height: 700px; /* Increased height */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+        }
+
+        .score-box {
+            background: rgba(255,255,255,0.25);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.4rem; /* Bigger font */
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        /* --- Screens --- */
+        .screen {
+            padding: 20px 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.3s;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Start Screen --- */
+        .hero-title {
+            font-size: 3.5rem; /* Bigger Title */
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px #ffe3f0;
+            line-height: 1.2;
+        }
+
+        .hero-img {
+            font-size: 6rem;
+            margin: 10px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* New style for Start Screen Subtitle */
+        .start-subtitle {
+            font-size: 1.6rem; 
+            color: var(--secondary); 
+            font-weight: 800; 
+            margin: 10px 0 30px 0;
+            line-height: 1.6;
+        }
+
+        /* --- Question Styles --- */
+        .question-text {
+            font-size: 1.8rem; /* Much bigger question text */
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            line-height: 1.5;
+            background: #fdf2f8;
+            padding: 20px;
+            border-radius: 25px;
+            border: 3px solid #fce4ec;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .btn {
+            background: white;
+            border: 3px solid var(--primary-light);
+            color: var(--primary);
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1.4rem; /* Bigger option text */
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            font-weight: bold;
+            box-shadow: 0 5px 0 var(--primary-light);
+            margin-bottom: 8px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            background: #fff0f6;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--primary-light);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 5px 0 #ad1457;
+            font-size: 1.5rem; /* Bigger CTA buttons */
+            padding: 15px 40px;
+        }
+        .btn-primary:hover {
+            background: #c2185b;
+        }
+
+        .btn.correct {
+            background: var(--correct);
+            color: white;
+            border-color: var(--correct);
+            box-shadow: 0 5px 0 #099268;
+        }
+
+        .btn.wrong {
+            background: var(--wrong);
+            color: white;
+            border-color: var(--wrong);
+            box-shadow: 0 5px 0 #e03131;
+            animation: shake 0.5s;
+        }
+
+        /* --- Input Type --- */
+        .input-answer {
+            width: 80%;
+            padding: 15px;
+            border: 3px solid var(--primary-light);
+            border-radius: 50px;
+            font-size: 1.5rem; /* Bigger input font */
+            font-family: inherit;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            background: #fffcfd;
+            font-weight: bold;
+        }
+        .input-answer:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-light);
+        }
+
+        /* --- Matching Type --- */
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 15px;
+        }
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 48%;
+        }
+        .match-item {
+            background: #fff;
+            border: 3px solid var(--secondary);
+            padding: 15px 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 1.4rem; /* Bigger matching text */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #e1bee7;
+        }
+        .match-item.selected {
+            border-color: var(--primary);
+            background: #fce4ec;
+            transform: scale(1.05);
+        }
+        .match-item.matched {
+            background: var(--correct);
+            border-color: var(--correct);
+            color: white;
+            box-shadow: none;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 85%;
+            height: 15px;
+            background: #f3e5f5;
+            border-radius: 20px;
+            margin: 0 auto 20px auto;
+            overflow: hidden;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% {transform: translateY(0px) rotate(0deg);}
+            50% {transform: translateY(-15px) rotate(5deg);}
+            100% {transform: translateY(0px) rotate(0deg);}
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- Result Screen --- */
+        .result-score {
+            font-size: 4rem;
+            color: var(--primary);
+            font-weight: 900;
+            text-shadow: 3px 3px 0 #ffe3f0;
+            margin: 10px 0;
+        }
+        .star-container {
+            font-size: 3.5rem;
+            margin: 10px 0;
+            color: #eee;
+        }
+        .star-active {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+            animation: popIn 0.5s forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer Message - HUGE UPDATE HERE */
+        .feedback-msg {
+            margin-top: 20px;
+            font-weight: 900;
+            min-height: 50px;
+            font-size: 2rem; /* Significantly bigger feedback text */
+            text-shadow: 1px 1px 0px #fff;
+            animation: popIn 0.3s ease-out;
+        }
+
+        /* --- School Credits Footer --- */
+        .school-credits {
+            background-color: #fff0f6;
+            border-top: 3px dashed var(--primary-light);
+            padding: 20px;
+            text-align: center;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .school-credits .teacher-name,
+        .school-credits .leader-name {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin: 5px 0;
+            font-family: 'Baloo Bhaijaan 2', cursive;
+        }
+
+        .school-credits .school-info {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: #fff;
+            padding: 8px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 5px 0;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 3px 0 #d1c4e9;
+        }
+
+        .decoration-icon {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: sparkleAnim 1s linear forwards;
+            z-index: 10;
+        }
+        @keyframes sparkleAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; } /* Bigger sparkles */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        
+        <!-- Header -->
+        <div class="header">
+            <div style="font-size: 1.8rem; font-weight: bold;">🌸 بطلة الإكسل 🌸</div>
+            <div class="score-box">💎 النقاط: <span id="scoreDisplay">0</span></div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div style="padding-top: 25px;">
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- 1. Start Screen -->
+        <div id="startScreen" class="screen">
+            <div class="hero-img">👩‍💻✨</div>
+            <h1 class="hero-title">أهلاً يا مبدعة!</h1>
+            <!-- Updated Subtitle Style -->
+            <p class="start-subtitle">
+                هل أنتِ مستعدة لتحدي الذكاء؟<br>
+                لنرى مهاراتكِ في الإكسل 🚀
+            </p>
+            <br>
+            <button class="btn btn-primary" onclick="startGame()">انطلقي الآن! 💖</button>
+        </div>
+
+        <!-- 2. Question Screen -->
+        <div id="quizScreen" class="screen hidden">
+            <div id="questionText" class="question-text">نص السؤال هنا</div>
+            
+            <!-- Dynamic Content Area -->
+            <div id="answerArea" class="options-grid">
+                <!-- Buttons or Inputs go here -->
+            </div>
+
+            <div id="feedback" class="feedback-msg"></div>
+
+            <!-- Next Button (Hidden initially) -->
+            <button id="nextBtn" class="btn btn-primary hidden" style="margin-top:25px" onclick="nextQuestion()">السؤال التالي 🦄</button>
+        </div>
+
+        <!-- 3. Result Screen -->
+        <div id="resultScreen" class="screen hidden">
+            <h1 style="color: var(--secondary); font-size: 2.5rem;">🎉 انتهى التحدي! 🎉</h1>
+            <p style="font-size: 1.5rem; font-weight: bold;">رصيدكِ من النجوم:</p>
+            <div class="star-container" id="stars">
+                ★ ★ ★
+            </div>
+            <div class="result-score"><span id="finalScore">0</span> / <span id="totalScore">0</span></div>
+            <p id="finalMessage" style="font-size: 2rem; color: var(--primary); font-weight: bold;">ممتازة!</p>
+            <br>
+            <button class="btn btn-primary" onclick="location.reload()">العبِي مرة أخرى 🎀</button>
+        </div>
+
+        <!-- School Credits Footer -->
+        <div class="school-credits">
+            <div class="decoration-icon">👑</div>
+            <div class="teacher-name">تصميم المعلمة / غادة القحطاني</div>
+            <div class="school-info">🏫 ابتدائية خالدة الأنصارية</div>
+            <div class="leader-name">قائدة المدرسة / هند المريبض</div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Game Data (Questions) ---
+        const questions = [
+            {
+                type: 'mcq',
+                text: "يا ذكية، للكتابة باللغة العربية، نختار اتجاه الورقة من تبويب:",
+                options: ["إدراج (Insert)", "تخطيط الصفحة (Page Layout)", "عرض (View)"],
+                correct: 1 
+            },
+            {
+                type: 'tf',
+                text: "هل هذه المعلومة صحيحة؟ تبدأ الصيغة الحسابية دائماً بعلامة (=)",
+                correct: true 
+            },
+            {
+                type: 'match',
+                text: "صِلي كل رمز جميل بالعملية المناسبة له:",
+                pairs: [
+                    { symbol: "+", name: "الجمع" },
+                    { symbol: "*", name: "الضرب" },
+                    { symbol: "/", name: "القسمة" },
+                    { symbol: "-", name: "الطرح" }
+                ]
+            },
+            {
+                type: 'fill',
+                text: "لاعتماد الكتابة في الخلية والنزول للأسفل، نضغط الزر السحري _____",
+                correct: ["enter", "انتر", "إنتر", "ادخال", "إدخال"]
+            },
+            {
+                type: 'tf',
+                text: "عند تغيير الأرقام في الجدول، هل نحتاج لإعادة كتابة المعادلة؟",
+                correct: false 
+            },
+            {
+                type: 'mcq',
+                text: "ما هو شكل رمز الضرب في برنامج الإكسل؟",
+                options: ["×", "* (النجمة)", "X"],
+                correct: 1
+            }
+        ];
+
+        // --- Game State ---
+        let currentQIndex = 0;
+        let score = 0;
+        let currentQuestion = null;
+        let selectedLeft = null;
+        let matchesFound = 0;
+
+        // --- DOM Elements ---
+        const startScreen = document.getElementById('startScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const questionText = document.getElementById('questionText');
+        const answerArea = document.getElementById('answerArea');
+        const nextBtn = document.getElementById('nextBtn');
+        const feedback = document.getElementById('feedback');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const progressBar = document.getElementById('progressBar');
+
+        // --- Core Functions ---
+
+        function startGame() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answerArea.innerHTML = '';
+            feedback.innerHTML = '';
+            feedback.style.color = 'inherit';
+            nextBtn.classList.add('hidden');
+            selectedLeft = null;
+            matchesFound = 0;
+            
+            if (currentQIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const progress = (currentQIndex / questions.length) * 100;
+            progressBar.style.width = progress + '%';
+
+            currentQuestion = questions[currentQIndex];
+            questionText.innerText = currentQuestion.text;
+
+            if (currentQuestion.type === 'mcq') {
+                renderMCQ();
+            } else if (currentQuestion.type === 'tf') {
+                renderTF();
+            } else if (currentQuestion.type === 'fill') {
+                renderFill();
+            } else if (currentQuestion.type === 'match') {
+                renderMatch();
+            }
+        }
+
+        // --- Renderers ---
+
+        function renderMCQ() {
+            currentQuestion.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkMCQ(index, btn);
+                answerArea.appendChild(btn);
+            });
+        }
+
+        function renderTF() {
+            answerArea.style.gridTemplateColumns = "1fr 1fr";
+            
+            const btnTrue = document.createElement('button');
+            btnTrue.className = 'btn';
+            btnTrue.innerText = "✅ صح";
+            btnTrue.onclick = () => checkTF(true, btnTrue);
+
+            const btnFalse = document.createElement('button');
+            btnFalse.className = 'btn';
+            btnFalse.innerText = "❌ خطأ";
+            btnFalse.onclick = () => checkTF(false, btnFalse);
+
+            answerArea.appendChild(btnTrue);
+            answerArea.appendChild(btnFalse);
+        }
+
+        function renderFill() {
+            answerArea.style.display = "flex";
+            answerArea.style.flexDirection = "column";
+            answerArea.style.alignItems = "center";
+
+            const input = document.createElement('input');
+            input.type = "text";
+            input.className = "input-answer";
+            input.placeholder = "اكتبي إجابتكِ هنا...";
+            
+            const submitBtn = document.createElement('button');
+            submitBtn.className = "btn btn-primary";
+            submitBtn.innerText = "تحققي من الإجابة ✨";
+            submitBtn.onclick = () => checkFill(input.value, input, submitBtn);
+
+            answerArea.appendChild(input);
+            answerArea.appendChild(submitBtn);
+        }
+
+        function renderMatch() {
+            answerArea.style.display = "block";
+            
+            const container = document.createElement('div');
+            container.className = 'matching-container';
+
+            const colLeft = document.createElement('div');
+            colLeft.className = 'match-col';
+            
+            const colRight = document.createElement('div');
+            colRight.className = 'match-col';
+
+            let pairs = [...currentQuestion.pairs];
+            let leftItems = pairs.map(p => ({val: p.symbol, id: p.symbol}));
+            let rightItems = pairs.map(p => ({val: p.name, id: p.symbol})).sort(() => Math.random() - 0.5);
+
+            leftItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'match-item';
+                div.innerText = item.val;
+                div.dataset.id = item.id;
+                div.onclick = (e) => selectLeftItem(div);
+                colLeft.appendChild(div);
+            });
+
+            rightItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'match-item';
+                div.innerText = item.val;
+                div.dataset.id = item.id;
+                div.onclick = (e) => checkMatch(div);
+                colRight.appendChild(div);
+            });
+
+            container.appendChild(colLeft);
+            container.appendChild(colRight);
+            answerArea.appendChild(container);
+            
+            const hint = document.createElement('div');
+            hint.innerHTML = "<small style='color:var(--secondary); font-size:1.1rem; font-weight:bold;'>اختاري الرمز أولاً، ثم الكلمة المناسبة 🌸</small>";
+            hint.style.textAlign = "center";
+            hint.style.marginTop = "15px";
+            answerArea.appendChild(hint);
+        }
+
+        // --- Logic Handlers ---
+
+        function handleAnswer(isCorrect, element = null) {
+            if(currentQuestion.type !== 'match') {
+                const buttons = answerArea.querySelectorAll('.btn');
+                buttons.forEach(b => b.disabled = true);
+            }
+
+            if (isCorrect) {
+                score += 10;
+                scoreDisplay.innerText = score;
+                feedback.innerText = "إجابة رائعة! أحسنتِ يا بطلة 🌟";
+                feedback.style.color = "var(--correct)";
+                if(element) element.classList.add('correct');
+                createSparkles();
+            } else {
+                feedback.innerText = "للأسف إجابة خاطئة 😔 حاولي في السؤال القادم";
+                feedback.style.color = "var(--wrong)";
+                if(element) element.classList.add('wrong');
+            }
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        function createSparkles() {
+            const container = document.querySelector('.game-container');
+            for(let i=0; i<15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.innerText = ['✨', '💖', '🌟', '🌸'][Math.floor(Math.random()*4)];
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                container.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function checkMCQ(selectedIndex, btn) {
+            const isCorrect = selectedIndex === currentQuestion.correct;
+            handleAnswer(isCorrect, btn);
+        }
+
+        function checkTF(userBool, btn) {
+            const isCorrect = userBool === currentQuestion.correct;
+            handleAnswer(isCorrect, btn);
+        }
+
+        function checkFill(text, input, btn) {
+            const cleanText = text.trim().toLowerCase();
+            const isCorrect = currentQuestion.correct.includes(cleanText);
+            handleAnswer(isCorrect, isCorrect ? input : input);
+            if(isCorrect) {
+                input.style.borderColor = "var(--correct)";
+                input.style.backgroundColor = "#e6fffa";
+            } else {
+                input.style.borderColor = "var(--wrong)";
+                input.style.backgroundColor = "#fff5f5";
+            }
+        }
+
+        function selectLeftItem(div) {
+            if(div.classList.contains('matched')) return;
+            const allLeft = document.querySelectorAll('.match-col:first-child .match-item');
+            allLeft.forEach(d => d.classList.remove('selected'));
+            div.classList.add('selected');
+            selectedLeft = div;
+        }
+
+        function checkMatch(rightDiv) {
+            if(!selectedLeft || rightDiv.classList.contains('matched')) return;
+
+            if (selectedLeft.dataset.id === rightDiv.dataset.id) {
+                selectedLeft.classList.remove('selected');
+                selectedLeft.classList.add('matched');
+                rightDiv.classList.add('matched');
+                selectedLeft.innerHTML += " 💖";
+                selectedLeft = null;
+                matchesFound++;
+                if(matchesFound === currentQuestion.pairs.length) {
+                    handleAnswer(true);
+                }
+            } else {
+                rightDiv.style.backgroundColor = "#ffebee";
+                setTimeout(() => rightDiv.style.backgroundColor = "#fff", 500);
+            }
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            loadQuestion();
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            progressBar.style.width = '100%';
+
+            const finalScoreEl = document.getElementById('finalScore');
+            const totalScoreEl = document.getElementById('totalScore');
+            const starsEl = document.getElementById('stars');
+            const msgEl = document.getElementById('finalMessage');
+
+            const maxScore = questions.length * 10;
+            finalScoreEl.innerText = score;
+            totalScoreEl.innerText = maxScore;
+
+            let starsHTML = '';
+            let percentage = score / maxScore;
+            
+            if (percentage >= 0.9) {
+                starsHTML = '<span class="star-active">★</span><span class="star-active">★</span><span class="star-active">★</span>';
+                msgEl.innerText = "وااااو! أنتِ عبقرية الإكسل 👸🏆";
+            } else if (percentage >= 0.6) {
+                starsHTML = '<span class="star-active">★</span><span class="star-active">★</span><span style="color:#eee">★</span>';
+                msgEl.innerText = "عمل رائع جداً! استمري يا مبدعة 🦋";
+            } else {
+                starsHTML = '<span class="star-active">★</span><span style="color:#eee">★</span><span style="color:#eee">★</span>';
+                msgEl.innerText = "بداية جيدة! حاولي مرة أخرى لتصبحي الأولى 💪";
+            }
+            starsEl.innerHTML = starsHTML;
+            createSparkles();
+        }
+
+    </script>
+</body>
+</html>
